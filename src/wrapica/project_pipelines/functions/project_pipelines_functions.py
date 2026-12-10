@@ -2742,15 +2742,6 @@ def create_nextflow_pipeline_from_nf_core_zip(
     # Collect the configuration file
     config_file = workflow_dir / "nextflow.config"
 
-    # Check if the bin directory exists
-    if not (workflow_dir / "bin").is_dir():
-        logger.info("Adding in file 'bin/.keepme.txt' to the bin directory")
-        # Create the bin directory
-        (workflow_dir / "bin").mkdir(parents=True, exist_ok=True)
-        # Create a keepme file (cannot be empty)
-        with open((workflow_dir / "bin" / ".keepme.txt"), "w") as keepme_h:
-            keepme_h.write("# Wrapica Auto-generated empty file\n")
-
     # Get the tool paths (these might not exist)
     local_workflow_and_module_paths = list(
         filter(
